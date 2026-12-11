@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Plays">
+  <meta name="theme-color" content="#0B1020">
+  <meta name="description" content="Draw basketball plays, watch them run, and save them as videos.">
+  <title>Play Designer</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <button id="btnPlays" class="iconbtn" aria-label="My plays">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <button id="btnName" class="playname" aria-label="Rename this play"><span id="playName">Play</span><small>✎</small></button>
+    <button id="btnGrid" class="iconbtn grid on" aria-label="Grid on or off" aria-pressed="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17"/></svg>
+      <small>Grid</small>
+    </button>
+    <button id="btnHelp" class="iconbtn" aria-label="How it works">?</button>
+  </header>
+
+  <div class="modes" role="tablist" aria-label="Mode">
+    <button data-mode="draw" role="tab" class="on">✏️ Draw</button>
+    <button data-mode="play" role="tab">▶︎ Play</button>
+  </div>
+
+  <div class="stage"><canvas id="court" aria-label="Basketball half court"></canvas></div>
+
+  <section id="drawPanel" class="panel">
+    <div id="frames" class="frames" role="tablist" aria-label="Steps"></div>
+    <p id="hint" class="hint"></p>
+    <div id="drawTools"></div>
+  </section>
+
+  <section id="playPanel" class="panel" hidden>
+    <div class="caption">
+      <div id="capLabel" class="caplabel">START</div>
+      <div id="capText" class="captext"></div>
+    </div>
+    <div class="transport">
+      <button id="btnBack" class="tbtn" aria-label="Back one step"><span>◀︎</span>Back</button>
+      <button id="btnPlay" class="tbtn main" aria-label="Play"><span id="playIco">▶︎</span><b id="playLbl">Play</b></button>
+      <button id="btnNext" class="tbtn" aria-label="Next step"><span>▶︎</span>Next</button>
+    </div>
+    <div class="seg speed" id="speed" role="radiogroup" aria-label="Speed">
+      <button data-speed="slow">Slow</button>
+      <button data-speed="normal">Normal</button>
+      <button data-speed="fast">Fast</button>
+    </div>
+    <button id="btnVideo" class="bigbtn video">🎬 Make video</button>
+  </section>
+
+  <div id="sheet" class="sheet" hidden>
+    <div class="sheet-bg" data-close></div>
+    <div class="sheet-card" role="dialog" aria-modal="true">
+      <div class="sheet-head"><h2 id="sheetTitle"></h2><button class="xbtn" data-close aria-label="Close">✕</button></div>
+      <div id="sheetBody" class="sheet-body"></div>
+    </div>
+  </div>
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="court.js"></script>
+  <script src="vendor/mp4-muxer.js"></script>
+  <script src="video.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>
