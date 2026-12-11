@@ -1,6 +1,6 @@
 # Working notes
 
-Last updated: Dec 11, 2026. **v1 built** and pushed to `main`. Live at https://pannell34.github.io/play-designer/ once Pages is turned on (the repo was created private; the user needs to make it public and set Settings → Pages → Source: GitHub Actions).
+Last updated: Dec 11, 2026. **v1 is live** at https://pannell34.github.io/play-designer/ (repo made public and Pages → Source: GitHub Actions set by the user; every push to `main` redeploys). Next: hear back from the user on a real iPhone, especially Make video and Save Video.
 
 The user's ask (their words): "Build a basketball play designer web app for my iPhone, hosted on GitHub the same way as my Networth app (pannell34/account-dashboard-), in a new repo, so it installs from Safari like my other apps." Half court with a grid on by default (columns A to J left to right, rows 1 to 10 from the baseline) with a toggle; players 1 to 5 on a bench under the court, drag onto the court, drag again anytime; steps: drag = cut, dribble or screen, tap a teammate = pass, tap the ball handler = shoot; options at the end; Play animates smoothly with Next and Back; Make video = MP4 with the grid, save to Photos or send; named plays saved on the phone; the play "Up"; big touch targets, portrait.
 
